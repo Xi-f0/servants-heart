@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  SERVANT'S HEART MOBILE MECHANICS — demo landing site
+  Built for the Brady Diaz warm lead. Hold until he engages, then deploy.
+
+  Palette: neutral — warm charcoal + cream + leather-tan accent (matches his
+  black/charcoal merch + tan hat patch). Logo = his "SERVANT'S HEART / MOBILE
+  MECHANIC" wordmark, recreated.
+
+  BEFORE GOING LIVE, SWAP THESE (all marked with  >>> SWAP  below):
+    1. Web3Forms access key  -> get free key at web3forms.com, paste into the
+       hidden "access_key" input in the form. Until then the form won't email.
+    2. Social links          -> real Facebook + Instagram URLs.
+    3. Photos (optional)     -> drop real job photos into the .photo slots.
+    4. (optional) Logo       -> to use his real circular badge instead of the
+       recreated wordmark, drop a transparent PNG and swap the .brand markup.
+  Deploy: push this folder to GitHub -> import on Vercel -> live link.
+  ============================================================================
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="logo.png">
+<title>Servant's Heart Mobile Mechanics — Auto Repair That Comes to You | Walla Walla Valley</title>
+<meta name="description" content="Certified, insured mobile auto repair serving the Walla Walla Valley. Oil changes, brakes, diagnostics and more — done right in your driveway, at work, or roadside. No towing, no waiting rooms.">
+<style>
+  :root{
+    --char:#201e1b; --char-2:#2d2a26; --deep:#181613;
+    --steel:#8a5a36;
+    --accent:#a9744a; --accent-strong:#875735; --on-accent:#2a1c10;
+    --ink:#211f1c; --muted:#6f6b62; --line:#e7e2d9;
+    --bg:#ffffff; --bg-soft:#f5f2ec;
+    --radius:16px; --shadow:0 12px 34px rgba(32,30,27,.12);
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Manrope","Segoe UI",system-ui,-apple-system,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:1rem;
+    padding:14px 24px;border-radius:999px;border:0;cursor:pointer;transition:.18s;white-space:nowrap;
+  }
+  .btn-call{background:var(--accent);color:var(--on-accent)}
+  .btn-call:hover{background:var(--accent-strong);transform:translateY(-1px)}
+  .btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.32)}
+  .btn-ghost:hover{background:rgba(255,255,255,.16)}
+  .btn-dark{background:var(--char);color:#fff}
+  .btn-dark:hover{background:var(--accent-strong);transform:translateY(-1px)}
+  .icn{width:20px;height:20px;flex:none}
+
+  /* ---------- BRAND LOCKUP (his wordmark, recreated) ---------- */
+  .brand{display:flex;align-items:center;gap:11px;color:#fff}
+  .brand .wr{width:27px;height:27px;color:var(--accent);flex:none}
+  .brand .bt b{display:block;font-size:1.04rem;font-weight:800;letter-spacing:.7px;line-height:1.04}
+  .brand .bt span{display:block;font-size:.6rem;font-weight:800;letter-spacing:3.5px;color:var(--accent);text-transform:uppercase;margin-top:2px}
+  .brand .logowrap{width:54px;height:54px;border-radius:50%;background:#fff;overflow:hidden;display:grid;place-items:center;flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.18)}
+  .brand .logowrap img{width:98%;height:98%;object-fit:contain;display:block}
+  footer .brand .logowrap{width:70px;height:70px}
+  .ph{width:100%;height:auto;display:block;border-radius:14px}
+
+  /* ---------- HEADER ---------- */
+  header{position:sticky;top:0;z-index:50;background:rgba(32,30,27,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.07)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 22px;max-width:var(--maxw);margin:0 auto}
+  .nav-links{display:flex;align-items:center;gap:26px}
+  .nav-links a.lnk{color:#d6cfc4;font-weight:600;font-size:.95rem}
+  .nav-links a.lnk:hover{color:#fff}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;color:#fff;overflow:hidden;
+    background:
+      radial-gradient(900px 420px at 82% -10%,rgba(169,116,74,.20),transparent 60%),
+      linear-gradient(160deg,var(--char) 0%,var(--char-2) 55%,var(--deep) 100%);
+  }
+  .hero::after{content:"";position:absolute;inset:0;opacity:.045;
+    background-image:radial-gradient(circle at 1px 1px,#fff 1px,transparent 0);background-size:26px 26px}
+  .hero-in{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:66px 0 76px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(169,116,74,.16);color:var(--accent);
+    font-weight:800;font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;padding:7px 14px;border-radius:999px;margin-bottom:18px}
+  .hero h1{font-size:clamp(2.1rem,5vw,3.3rem);line-height:1.07;letter-spacing:-.5px;font-weight:800}
+  .hero h1 em{color:var(--accent);font-style:normal}
+  .hero p.sub{font-size:1.12rem;color:#d3ccc0;margin:18px 0 26px;max-width:520px}
+  .hero-cta{display:flex;gap:13px;flex-wrap:wrap}
+  .trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12)}
+  .trust div{display:flex;flex-direction:column}
+  .trust b{font-size:1.45rem;font-weight:800;color:#fff}
+  .trust small{color:#b6afa3;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+  .hero-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:14px}
+  .photo{border-radius:14px;background:linear-gradient(135deg,#34302b,#211e1a);
+      display:grid;place-items:center;text-align:center;color:#8f877b;font-weight:700;font-size:.85rem;min-height:300px}
+  .photo small{display:block;font-weight:600;color:#6f675c;margin-top:6px;font-size:.72rem}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:72px 0}
+  .sec-head{text-align:center;max-width:640px;margin:0 auto 46px}
+  .sec-head .eyebrow{background:rgba(138,90,54,.12);color:var(--steel)}
+  .sec-head h2{font-size:clamp(1.7rem,3.6vw,2.4rem);font-weight:800;letter-spacing:-.4px}
+  .sec-head p{color:var(--muted);margin-top:12px;font-size:1.05rem}
+
+  /* ---------- SERVICES ---------- */
+  .services{background:var(--bg-soft)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:.18s}
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#dcd5c8}
+  .card .ic{width:54px;height:54px;border-radius:14px;background:var(--char);display:grid;place-items:center;margin-bottom:18px}
+  .card .ic svg{width:28px;height:28px;color:var(--accent)}
+  .card h3{font-size:1.2rem;font-weight:800;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:.97rem}
+  .card ul{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:7px}
+  .card li{display:flex;align-items:center;gap:9px;font-size:.93rem;color:#3f3a33;font-weight:600}
+  .card li svg{width:16px;height:16px;color:var(--accent-strong);flex:none}
+
+  /* ---------- WHY ---------- */
+  .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center}
+  .why h2{font-size:clamp(1.7rem,3.6vw,2.3rem);font-weight:800;letter-spacing:-.4px;margin-bottom:8px}
+  .why .quote{color:var(--steel);font-weight:800;font-size:1.02rem;margin-bottom:20px}
+  .feat{display:flex;gap:14px;margin-bottom:20px}
+  .feat .fic{width:44px;height:44px;border-radius:12px;background:rgba(169,116,74,.14);display:grid;place-items:center;flex:none}
+  .feat .fic svg{width:22px;height:22px;color:var(--accent-strong)}
+  .feat h4{font-weight:800;font-size:1.05rem}
+  .feat p{color:var(--muted);font-size:.95rem}
+
+  /* ---------- AREA ---------- */
+  .area{background:var(--char);color:#fff;text-align:center}
+  .area h2{color:#fff}
+  .area .sec-head p{color:#c3bcb0}
+  .towns{display:flex;flex-wrap:wrap;justify-content:center;gap:11px;max-width:760px;margin:0 auto}
+  .town{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);padding:10px 18px;border-radius:999px;font-weight:700;font-size:.95rem}
+  .town svg{width:15px;height:15px;color:var(--accent);vertical-align:-2px;margin-right:6px}
+
+  /* ---------- FORM ---------- */
+  .book{background:var(--bg-soft)}
+  .form-shell{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+  .form-side{background:linear-gradient(160deg,var(--char),var(--char-2));color:#fff;padding:42px}
+  .form-side h2{font-size:1.7rem;font-weight:800;line-height:1.1;margin-bottom:14px}
+  .form-side p{color:#ccc5b9;margin-bottom:26px}
+  .form-side .row{display:flex;align-items:center;gap:13px;margin-bottom:16px;font-weight:700}
+  .form-side .row svg{width:20px;height:20px;color:var(--accent);flex:none}
+  .form-body{padding:42px}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-weight:700;font-size:.85rem;margin-bottom:6px;color:#3a352e}
+  .field input,.field select,.field textarea{
+    width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:11px;font:inherit;color:var(--ink);background:#fbfaf7;transition:.15s}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:0;border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px rgba(169,116,74,.18)}
+  .field textarea{resize:vertical;min-height:90px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .submit{width:100%;justify-content:center;background:var(--accent);color:var(--on-accent);margin-top:6px}
+  .submit:hover{background:var(--accent-strong)}
+  .form-note{text-align:center;color:var(--muted);font-size:.82rem;margin-top:12px}
+  #formMsg{display:none;text-align:center;padding:16px;border-radius:12px;font-weight:700;margin-top:14px}
+  #formMsg.ok{display:block;background:#eef3e3;color:#4a6312;border:1px solid #cdddae}
+  #formMsg.err{display:block;background:#f8e9e6;color:#9a3a28;border:1px solid #eec6bd}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--deep);color:#aaa294;padding:48px 0 120px}
+  .foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-start}
+  .foot a.fl{display:block;color:#aaa294;font-weight:600;margin-top:8px}
+  .foot a.fl:hover{color:#fff}
+  .socials{display:flex;gap:12px;margin-top:14px}
+  .socials a{width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.07);display:grid;place-items:center}
+  .socials a:hover{background:var(--accent);color:var(--on-accent)}
+  .socials svg{width:20px;height:20px}
+  .copy{border-top:1px solid rgba(255,255,255,.09);margin-top:34px;padding-top:20px;font-size:.85rem;text-align:center}
+
+  /* ---------- STICKY MOBILE CALL BAR ---------- */
+  .callbar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:60;
+    background:var(--accent);padding:12px 16px;box-shadow:0 -6px 20px rgba(0,0,0,.18)}
+  .callbar a{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--on-accent);font-weight:800;font-size:1.05rem}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:880px){
+    .hero-in{grid-template-columns:1fr;padding:46px 0 54px}
+    .why .hero-card{display:none}
+    .cards{grid-template-columns:1fr}
+    .why-grid{grid-template-columns:1fr;gap:30px}
+    .form-shell{grid-template-columns:1fr}
+    .form-side{padding:32px}
+    .form-body{padding:32px}
+    .nav-links a.lnk{display:none}
+    .nav .btn-call{display:none}
+    .callbar{display:block}
+    footer{padding-bottom:90px}
+  }
+  @media(max-width:480px){.grid2{grid-template-columns:1fr}.trust{gap:16px}}
+</style>
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header>
+  <div class="nav">
+    <a href="#top" class="brand">
+      <span class="logowrap"><img src="logo.png" alt="Servant's Heart Mobile Mechanic logo"></span>
+    </a>
+    <nav class="nav-links">
+      <a class="lnk" href="#services">Services</a>
+      <a class="lnk" href="#why">Why Us</a>
+      <a class="lnk" href="#area">Service Area</a>
+      <a class="btn btn-call" href="tel:+15412404449">
+        <svg class="icn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        (541) 240-4449
+      </a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<a id="top"></a>
+<section class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <span class="eyebrow">★ 98% Recommend · 33 Reviews</span>
+      <h1>Auto repair that <em>comes to you</em> — anywhere in the Walla Walla Valley.</h1>
+      <p class="sub">Certified, insured mechanic Brady Diaz brings the shop to your driveway, your workplace, or the roadside. No towing. No waiting rooms. Just honest work, done right where you're parked.</p>
+      <div class="hero-cta">
+        <a class="btn btn-call" href="tel:+15412404449">
+          <svg class="icn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call Now
+        </a>
+        <a class="btn btn-ghost" href="#book">Request Service →</a>
+      </div>
+      <div class="trust">
+        <div><b>1.7K+</b><small>Followers</small></div>
+        <div><b>Certified</b><small>&amp; Insured</small></div>
+        <div><b>Est. 2024</b><small>Locally Owned</small></div>
+        <div><b>9 Towns</b><small>Served Daily</small></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <img class="ph" src="brady-engine.jpg" alt="Brady Diaz performing a mobile auto repair under the hood">
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SERVICES ===================== -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">What We Do</span>
+      <h2>Full-service mobile auto repair</h2>
+      <p>Everything a shop does — minus the tow truck, the rental car, and the wasted afternoon in a lobby.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3l2-5 4 10 2-5h7"/></svg></div>
+        <h3>Routine Maintenance</h3>
+        <p>Keep it running right and catch problems before they cost you.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg> Oil changes</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg> Tune-ups</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg> Filter replacements</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div>
+        <h3>General Repairs</h3>
+        <p>The fixes that keep you safe and on the road.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg> Brake pads &amp; rotors</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg> Lighting fixes</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg> Wiring repair</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M5 17a2 2 0 0 1-2-2v-3l2-5h11l3 4v4a2 2 0 0 1-2 2M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0"/></svg></div>
+        <h3>We Come to You</h3>
+        <p>Driveway, workplace, or roadside — we bring the tools and the expertise.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg> No towing needed</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg> No waiting rooms</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg> Fixed where you're parked</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WHY ===================== -->
+<section class="why" id="why">
+  <div class="wrap why-grid">
+    <div class="hero-card" style="background:var(--bg-soft);border-color:var(--line)">
+      <img class="ph" src="brady-truck.jpg" alt="Brady Diaz working from a customer's vehicle">
+    </div>
+    <div>
+      <span class="eyebrow" style="background:rgba(138,90,54,.12);color:var(--steel)">Why Servant's Heart</span>
+      <h2>Working with integrity. Serving with purpose.</h2>
+      <p class="quote">"If price is the only thing you're shopping for, keep scrolling." — We compete on doing it right.</p>
+      <div class="feat">
+        <div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div>
+        <div><h4>Certified &amp; insured</h4><p>A licensed mechanic you can trust with your vehicle and your driveway.</p></div>
+      </div>
+      <div class="feat">
+        <div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div><h4>Truly local</h4><p>Family-owned and rooted in the Walla Walla Valley — your neighbor, not a chain.</p></div>
+      </div>
+      <div class="feat">
+        <div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+        <div><h4>Honest results</h4><p>98% of customers recommend us. Wholehearted service, every job.</p></div>
+      </div>
+      <a class="btn btn-dark" href="#book">Request Service →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SERVICE AREA ===================== -->
+<section class="area" id="area">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" style="background:rgba(169,116,74,.18);color:var(--accent)">Where We Go</span>
+      <h2>Serving the whole valley</h2>
+      <p>If you're parked here, we'll come to you. Not sure if you're in range? Just ask.</p>
+    </div>
+    <div class="towns">
+      <span class="town"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="2.5"/></svg>Walla Walla, WA</span>
+      <span class="town">Milton-Freewater, OR</span>
+      <span class="town">College Place, WA</span>
+      <span class="town">Athena, OR</span>
+      <span class="town">Weston, OR</span>
+      <span class="town">Pendleton, OR</span>
+      <span class="town">Waitsburg, WA</span>
+      <span class="town">Dayton, WA</span>
+      <span class="town">Touchet, WA</span>
+      <span class="town">Prescott, WA</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BOOKING FORM ===================== -->
+<section class="book" id="book">
+  <div class="wrap">
+    <div class="form-shell">
+      <div class="form-side">
+        <h2>Request service in 60 seconds</h2>
+        <p>Tell us what's going on and where you're parked. Brady will text or call you back to lock in a time — usually same day.</p>
+        <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> (541) 240-4449</div>
+        <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="m4 6 8 6 8-6"/></svg> servantsheartmm24@gmail.com</div>
+        <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Fast callbacks, often same day</div>
+      </div>
+      <div class="form-body">
+        <form id="leadForm" action="https://api.web3forms.com/submit" method="POST">
+          <!-- >>> SWAP (REQUIRED): paste your free Web3Forms access key here -->
+          <input type="hidden" name="access_key" value="7db71e67-3d95-42d7-a141-88611313f5d6">
+          <input type="hidden" name="subject" value="New service request — Servant's Heart website">
+          <input type="hidden" name="from_name" value="Servant's Heart Website">
+          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+
+          <div class="grid2">
+            <div class="field"><label>Your name</label><input name="name" required placeholder="First &amp; last"></div>
+            <div class="field"><label>Phone</label><input name="phone" type="tel" required placeholder="(509) 555-1234"></div>
+          </div>
+          <div class="field"><label>Vehicle (year / make / model)</label><input name="vehicle" placeholder="2016 Ford F-150"></div>
+          <div class="grid2">
+            <div class="field"><label>What do you need?</label>
+              <select name="service">
+                <option>Oil change / maintenance</option>
+                <option>Brakes</option>
+                <option>Diagnostic / not sure</option>
+                <option>Lighting / electrical</option>
+                <option>Tune-up</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field"><label>Where are you parked?</label><input name="location" placeholder="City or address"></div>
+          </div>
+          <div class="field"><label>What's going on?</label><textarea name="message" placeholder="Describe the issue or symptoms..."></textarea></div>
+          <button type="submit" class="btn submit">Send Request →</button>
+          <p class="form-note">No spam. Brady gets your request instantly and reaches out personally.</p>
+          <div id="formMsg"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a href="#top" class="brand">
+        <span class="logowrap"><img src="logo.png" alt="Servant's Heart Mobile Mechanic logo"></span>
+      </a>
+      <p style="margin-top:14px;max-width:320px;font-size:.92rem">Working with integrity, serving with purpose. Honest mobile auto repair across the Walla Walla Valley.</p>
+      <div class="socials">
+        <!-- >>> SWAP (REQUIRED): real Facebook + Instagram URLs -->
+        <a href="https://facebook.com/" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg></a>
+        <a href="https://instagram.com/" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <b style="color:#fff">Contact</b>
+      <a class="fl" href="tel:+15412404449">(541) 240-4449</a>
+      <a class="fl" href="mailto:servantsheartmm24@gmail.com">servantsheartmm24@gmail.com</a>
+      <a class="fl" href="#book">Request service →</a>
+    </div>
+    <div>
+      <b style="color:#fff">Service Area</b>
+      <p style="margin-top:8px;max-width:240px;font-size:.92rem">Walla Walla · Milton-Freewater · College Place · Athena · Weston · Pendleton · Waitsburg · Dayton · Touchet · Prescott</p>
+    </div>
+  </div>
+  <div class="wrap copy">© <span id="yr"></span> Servant's Heart Mobile Mechanics · Certified &amp; Insured · Walla Walla Valley</div>
+</footer>
+
+<!-- ===================== STICKY MOBILE CALL BAR ===================== -->
+<div class="callbar">
+  <a href="tel:+15412404449">
+    <svg style="width:20px;height:20px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    Tap to Call — (541) 240-4449
+  </a>
+</div>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const form = document.getElementById('leadForm');
+  const msg = document.getElementById('formMsg');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('.submit');
+    const original = btn.textContent;
+    btn.textContent = 'Sending...'; btn.disabled = true;
+    try {
+      const res = await fetch(form.action, { method:'POST', body:new FormData(form), headers:{'Accept':'application/json'} });
+      const data = await res.json();
+      if (data.success) {
+        form.reset();
+        msg.className = 'ok';
+        msg.textContent = "✓ Got it! Brady will reach out shortly. For anything urgent, call (541) 240-4449.";
+      } else {
+        msg.className = 'err';
+        msg.textContent = "Something went wrong — please call (541) 240-4449 instead.";
+      }
+    } catch (err) {
+      msg.className = 'err';
+      msg.textContent = "Something went wrong — please call (541) 240-4449 instead.";
+    } finally {
+      btn.textContent = original; btn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
